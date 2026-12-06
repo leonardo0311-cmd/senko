@@ -19,7 +19,7 @@ const seo: Record<ContentSection | "todo", { path: string; title: string; descri
     path: "/contenido/empresas",
     title: "Contenido para empresas y comercios de Buenos Aires | RINDE",
     description:
-      "Campañas y testimonios para redes de bares, gastronomía, belleza, iluminación y turismo en Buenos Aires, producidos por RINDE.",
+      "Campañas para redes de bares, gastronomía, belleza, iluminación y turismo en Buenos Aires, producidos por RINDE.",
   },
 };
 
