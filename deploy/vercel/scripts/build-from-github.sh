@@ -2,7 +2,7 @@
 # Compila la web de RINDE desde un commit fijo del repo público en GitHub.
 # Código: https://github.com/leonardo0311-cmd/senko/tree/claude/rinde-web
 set -e
-COMMIT=a36515381a189488be5876ff3a0e4ba6c266f9cc
+COMMIT=c2fc7dff2f7e5029c47d99fbb675f633c8e10028
 rm -rf .rinde-src dist
 mkdir .rinde-src
 curl -fsSL "https://codeload.github.com/leonardo0311-cmd/senko/tar.gz/$COMMIT" | tar -xz --strip-components=1 -C .rinde-src
