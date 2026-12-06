@@ -73,7 +73,7 @@ export const contentSections: Record<ContentSection, { label: string; path: stri
     label: "Empresas y comercios",
     path: "/contenido/empresas",
     title: ["Comercios de Buenos Aires,", "en movimiento."],
-    text: "Bares, gastronomía, belleza, iluminación y turismo. Campañas para redes que muestran el lugar, el producto y a su gente, pensados para que la gente vaya.",
+    text: "Bares, gastronomía, belleza, moda, iluminación y turismo. Campañas para redes que muestran el lugar, el producto y a su gente, pensados para que la gente vaya.",
     cta: { label: "Hablemos de tu comercio", to: "/contacto?tipo=marca" },
   },
 };
@@ -89,6 +89,17 @@ export const contentItems: ContentItem[] = [
     image: "/content/un-panchito.jpg",
     video: "/content/un-panchito.mp4",
     alt: "Cartel iluminado de Un Panchito de noche, con la gente haciendo fila en el local",
+    vertical: true,
+  },
+  {
+    id: "cherry-store",
+    kind: "campana",
+    section: "empresas",
+    artist: "Cherry Store",
+    title: "Todos tus productos favoritos en una sola bolsa",
+    image: "/content/cherry-store.jpg",
+    video: "/content/cherry-store.mp4",
+    alt: "Chica caminando por la calle con una bolsa gigante de Cherry Store",
     vertical: true,
   },
   {
