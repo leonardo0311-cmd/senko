@@ -204,6 +204,16 @@ export const contentItems: ContentItem[] = [
   },
 ];
 
+/**
+ * Video a reproducir: en celular se usa la versión liviana (`-m.mp4`, 540p, ~1 Mbps) para que no se trabe con datos móviles.
+ * Cada mp4 propio de /public/content tiene que tener su par `-m.mp4`.
+ */
+export const videoSrc = (i: ContentItem, light: boolean) =>
+  i.video && light && i.video.startsWith("/content/") ? i.video.replace(/\.mp4$/, "-m.mp4") : i.video;
+
+/** Celulares y pantallas chicas reciben la versión liviana. */
+export const lightVideoQuery = "(max-width: 767px), (hover: none)";
+
 /** Piezas de un apartado. */
 export const itemsBySection = (section: ContentSection) => contentItems.filter((i) => i.section === section);
 

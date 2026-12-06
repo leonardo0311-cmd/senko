@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { animate, motion, useAnimationFrame, useMotionValue, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Maximize2, Play, Volume2, VolumeX } from "lucide-react";
-import { contentHeading, contentKinds, type ContentItem } from "../../data/content";
+import { contentHeading, contentKinds, lightVideoQuery, videoSrc, type ContentItem } from "../../data/content";
+import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { cn } from "../../lib/utils";
 
 /** Velocidad del carrusel en reposo (px por segundo, hacia la izquierda). */
@@ -290,6 +291,7 @@ type CardProps = {
 
 function Card({ item, isActive, dimmed, interactive, canHover, autoplay, sound, rootRef, onEnter, onLeave, onActivate, onUnlockSound, onOpen }: CardProps) {
   const vref = useRef<HTMLVideoElement>(null);
+  const light = useMediaQuery(lightVideoQuery);
   const elRef = useRef<HTMLButtonElement | HTMLAnchorElement | null>(null);
   const [visible, setVisible] = useState(false);
   const [audible, setAudible] = useState(false);
@@ -361,7 +363,7 @@ function Card({ item, isActive, dimmed, interactive, canHover, autoplay, sound, 
       {hasVideo ? (
         <video
           ref={vref}
-          src={item.video}
+          src={videoSrc(item, light)}
           poster={item.image}
           muted
           loop

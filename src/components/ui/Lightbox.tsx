@@ -1,11 +1,13 @@
 import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
-import { contentHeading, type ContentItem } from "../../data/content";
+import { contentHeading, lightVideoQuery, videoSrc, type ContentItem } from "../../data/content";
+import { useMediaQuery } from "../../hooks/useMediaQuery";
 
 /** Visor a pantalla completa para fotos y videos propios. Esc o un clic afuera lo cierran. */
 export default function Lightbox({ item, onClose }: { item: ContentItem | null; onClose: () => void }) {
   const closeRef = useRef<HTMLButtonElement>(null);
+  const light = useMediaQuery(lightVideoQuery);
 
   useEffect(() => {
     if (!item) return;
@@ -50,8 +52,9 @@ export default function Lightbox({ item, onClose }: { item: ContentItem | null; 
           >
             {item.video ? (
               <video
-                src={item.video}
+                src={videoSrc(item, light)}
                 poster={item.image}
+                preload="auto"
                 controls
                 autoPlay
                 playsInline
