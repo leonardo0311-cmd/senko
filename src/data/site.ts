@@ -46,7 +46,8 @@ export const nav: NavItem[] = [
       { label: "Entertainment Brands", to: "/marcas", hint: "Marcas y sponsors" },
     ],
   },
-  { label: "Contenido", to: "/contenido" },
+  { label: "Artistas", to: "/contenido/artistas" },
+  { label: "Empresas y comercios", to: "/contenido/empresas" },
   { label: "Nosotros", to: "/nosotros" },
 ];
 

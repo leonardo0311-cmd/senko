@@ -8,7 +8,7 @@ import { cn } from "../../lib/utils";
 import { InstagramIcon } from "../ui/icons";
 
 /** Páginas que arrancan con una sección oscura: el encabezado se aclara mientras está arriba de todo. */
-const darkTop = ["/contenido", "/artist-marketing"];
+const darkTop = ["/contenido", "/contenido/artistas", "/contenido/empresas", "/artist-marketing"];
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);

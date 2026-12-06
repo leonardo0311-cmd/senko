@@ -28,7 +28,8 @@ export default function Home() {
       <Areas />
       <Capabilities />
       <Process />
-      <ContentShowcase limit={6} />
+      <ContentShowcase section="artistas" limit={6} />
+      <ContentShowcase section="empresas" limit={6} />
       <Results />
       <Modalities />
       <Closing />

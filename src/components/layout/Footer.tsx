@@ -34,7 +34,8 @@ export default function Footer() {
           <div className="md:col-span-3">
             <p className="label mb-4 text-subtle">Agencia</p>
             <ul className="space-y-2">
-              <li><Link to="/contenido" className="text-fg/85 hover:text-brand">Contenido</Link></li>
+              <li><Link to="/contenido/artistas" className="text-fg/85 hover:text-brand">Contenido: artistas</Link></li>
+              <li><Link to="/contenido/empresas" className="text-fg/85 hover:text-brand">Contenido: empresas y comercios</Link></li>
               <li><Link to="/nosotros" className="text-fg/85 hover:text-brand">Nosotros</Link></li>
               <li><Link to="/contacto" className="text-fg/85 hover:text-brand">Contacto</Link></li>
               <li>

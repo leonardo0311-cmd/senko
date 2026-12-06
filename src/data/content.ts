@@ -8,12 +8,17 @@
  * Mostrar sólo material publicado o con el OK del artista. Las entrevistas no implican que el artista sea cliente.
  */
 
-export type ContentKind = "entrevista" | "en-vivo" | "foto";
+export type ContentKind = "entrevista" | "en-vivo" | "foto" | "campana" | "testimonio";
+
+/** A quién está dirigido el contenido: artistas (música) o empresas y comercios. */
+export type ContentSection = "artistas" | "empresas";
 
 export type ContentItem = {
   id: string;
   kind: ContentKind;
-  /** Nombre del artista o banda. Si todavía no está confirmado, se deja vacío y se muestra el título. */
+  /** Apartado donde se muestra. */
+  section: ContentSection;
+  /** Nombre del artista, la banda o el comercio. Si todavía no está confirmado, se deja vacío y se muestra el título. */
   artist?: string;
   /** Título corto, ej: "Antes del show en Niceto". Obligatorio si no hay artista. */
   title?: string;
@@ -44,11 +49,129 @@ export const contentKinds: Record<ContentKind, { label: string; plural: string; 
     plural: "Fotos",
     text: "Fotografía de shows y backstage para prensa, redes y campañas de lanzamiento.",
   },
+  campana: {
+    label: "Campaña",
+    plural: "Campañas",
+    text: "Piezas para redes de comercios y marcas: el lugar, el producto y la gente, contados para que den ganas de ir.",
+  },
+  testimonio: {
+    label: "Testimonio",
+    plural: "Testimonios",
+    text: "Clientes reales contando su experiencia, con subtítulos y listos para redes.",
+  },
+};
+
+export const contentSections: Record<ContentSection, { label: string; path: string; title: [string, string]; text: string; cta: { label: string; to: string } }> = {
+  artistas: {
+    label: "Artistas",
+    path: "/contenido/artistas",
+    title: ["El escenario,", "de cerca."],
+    text: "Entrevistas con artistas, videos de shows en vivo y fotos de músicos arriba del escenario. Contenido que muestra al artista como es, para que el público quiera ir a verlo.",
+    cta: { label: "Hablemos de tu artista", to: "/contacto?tipo=artista" },
+  },
+  empresas: {
+    label: "Empresas y comercios",
+    path: "/contenido/empresas",
+    title: ["Comercios de Buenos Aires,", "en movimiento."],
+    text: "Bares, gastronomía, belleza, iluminación y turismo. Campañas y testimonios para redes que muestran el lugar, el producto y a su gente, pensados para que la gente vaya.",
+    cta: { label: "Hablemos de tu comercio", to: "/contacto?tipo=marca" },
+  },
 };
 
 export const contentItems: ContentItem[] = [
+  // ——— Empresas y comercios ———
+  {
+    id: "un-panchito",
+    kind: "campana",
+    section: "empresas",
+    artist: "Un Panchito",
+    title: "Panchería al paso, abierta 24 horas",
+    image: "/content/un-panchito.jpg",
+    video: "/content/un-panchito.mp4",
+    alt: "Cartel iluminado de Un Panchito de noche, con la gente haciendo fila en el local",
+    vertical: true,
+  },
+  {
+    id: "hotlook-campana",
+    kind: "campana",
+    section: "empresas",
+    artist: "Hotlook",
+    title: "Campaña del salón en Monte Grande",
+    image: "/content/hotlook-campana.jpg",
+    video: "/content/hotlook-campana.mp4",
+    alt: "Clienta sentada en el sillón rojo frente al cartel luminoso de Hotlook",
+    vertical: true,
+  },
+  {
+    id: "marquesa-clienta",
+    kind: "campana",
+    section: "empresas",
+    artist: "Marquesa",
+    title: "WTF es no ser nuestra clienta",
+    image: "/content/marquesa-clienta.jpg",
+    video: "/content/marquesa-clienta.mp4",
+    alt: "Peluquera trabajando el color de una clienta frente al espejo con luces de Marquesa",
+    vertical: true,
+  },
+  {
+    id: "maly-reservas",
+    kind: "campana",
+    section: "empresas",
+    artist: "Maly Music & Bar",
+    title: "Reservá tu mesa",
+    image: "/content/maly-reservas.jpg",
+    video: "/content/maly-reservas.mp4",
+    alt: "Chica hablando a cámara frente al cartel de neón violeta de Maly Music & Bar",
+    vertical: true,
+  },
+  {
+    id: "del-sol-iluminacion",
+    kind: "campana",
+    section: "empresas",
+    artist: "Del Sol Iluminación",
+    title: "Recorrido por el showroom",
+    image: "/content/del-sol-iluminacion.jpg",
+    video: "/content/del-sol-iluminacion.mp4",
+    alt: "Presentadora mostrando lámparas y arañas en el showroom de Del Sol Iluminación",
+    vertical: true,
+  },
+  {
+    id: "marquesa-testimonio",
+    kind: "testimonio",
+    section: "empresas",
+    artist: "Marquesa",
+    title: "Clientes que vuelven todos los sábados",
+    image: "/content/marquesa-testimonio.jpg",
+    video: "/content/marquesa-testimonio.mp4",
+    alt: "Dos clientes de Marquesa contando su experiencia con micrófono en el salón",
+    vertical: true,
+  },
+  {
+    id: "hotlook-apertura",
+    kind: "campana",
+    section: "empresas",
+    artist: "Hotlook",
+    title: "Una noche en el salón",
+    image: "/content/hotlook-apertura.jpg",
+    video: "/content/hotlook-apertura.mp4",
+    alt: "Auto ploteado con el logo de Hotlook estacionado de noche",
+    vertical: true,
+  },
+  {
+    id: "alk-travel",
+    kind: "campana",
+    section: "empresas",
+    artist: "ALK Travel",
+    title: "¿A dónde te vas este verano?",
+    image: "/content/alk-travel.jpg",
+    video: "/content/alk-travel.mp4",
+    alt: "Asesora de ALK Travel hablando a cámara sobre paquetes de viaje",
+    vertical: true,
+  },
+  // ——— Artistas ———
   {
     id: "sasha-belen-maly",
+    section: "artistas",
     kind: "en-vivo",
     artist: "Sasha Belén",
     title: "Resumen de la noche en Maly Bar",
@@ -59,6 +182,7 @@ export const contentItems: ContentItem[] = [
   },
   {
     id: "el-polaco-maly",
+    section: "artistas",
     kind: "en-vivo",
     artist: "El Polaco",
     title: "Resumen de la noche en Maly Bar",
@@ -69,6 +193,7 @@ export const contentItems: ContentItem[] = [
   },
   {
     id: "maly-entrevista-show",
+    section: "artistas",
     kind: "entrevista",
     artist: "La T y La M",
     title: "Entrevista y show en Maly Bar",
@@ -79,6 +204,7 @@ export const contentItems: ContentItem[] = [
   },
   {
     id: "maly-en-vivo",
+    section: "artistas",
     kind: "en-vivo",
     artist: "Valen Vargas",
     title: "Resumen del show en Maly Bar",
@@ -88,6 +214,9 @@ export const contentItems: ContentItem[] = [
     vertical: true,
   },
 ];
+
+/** Piezas de un apartado. */
+export const itemsBySection = (section: ContentSection) => contentItems.filter((i) => i.section === section);
 
 /** Nombre que se muestra en la tarjeta: el artista o, si falta, el título. */
 export const contentHeading = (i: ContentItem) => i.artist ?? i.title ?? contentKinds[i.kind].label;

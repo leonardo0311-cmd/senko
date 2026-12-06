@@ -57,6 +57,8 @@ export default function App() {
                 <Route key={a.id} path={a.path} element={<AreaPage area={a} />} />
               ))}
               <Route path="/contenido" element={<ContentPage />} />
+              <Route path="/contenido/artistas" element={<ContentPage section="artistas" />} />
+              <Route path="/contenido/empresas" element={<ContentPage section="empresas" />} />
               <Route path="/proyectos" element={hasProjects ? <Projects /> : <Navigate to="/contenido" replace />} />
               <Route path="/proyectos/:slug" element={hasProjects ? <ProjectPage /> : <Navigate to="/contenido" replace />} />
               <Route path="/proyecto/:slug" element={<LegacyProject />} />
