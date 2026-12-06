@@ -22,6 +22,8 @@ export type ContentItem = {
   artist?: string;
   /** Título corto, ej: "Antes del show en Niceto". Obligatorio si no hay artista. */
   title?: string;
+  /** Descripción breve del lugar o del artista (una o dos oraciones). */
+  description?: string;
   /** Fecha legible, ej: "Octubre 2026". */
   date?: string;
   /** Portada del video o la foto. */
@@ -86,6 +88,7 @@ export const contentItems: ContentItem[] = [
     section: "empresas",
     artist: "Un Panchito",
     title: "Panchería al paso, abierta 24 horas",
+    description: "Panchería al paso abierta las 24 horas. Panchos, gaseosa y helado para la salida y el after, con fila en la vereda toda la noche.",
     image: "/content/un-panchito.jpg",
     video: "/content/un-panchito.mp4",
     alt: "Cartel iluminado de Un Panchito de noche, con la gente haciendo fila en el local",
@@ -97,6 +100,7 @@ export const contentItems: ContentItem[] = [
     section: "empresas",
     artist: "Cherry Store",
     title: "Todos tus productos favoritos en una sola bolsa",
+    description: "Tienda de carteras importadas en Canning, con atención personalizada y envíos.",
     image: "/content/cherry-store.jpg",
     video: "/content/cherry-store.mp4",
     alt: "Chica caminando por la calle con una bolsa gigante de Cherry Store",
@@ -107,10 +111,11 @@ export const contentItems: ContentItem[] = [
     kind: "campana",
     section: "empresas",
     artist: "Hotlook",
-    title: "Campaña del salón en Monte Grande",
+    title: "Campaña del salón",
+    description: "Beauty club de uñas y pestañas en Monte Grande (Dorrego 118), con una estética roja, de cine y de diner americano.",
     image: "/content/hotlook-campana.jpg",
     video: "/content/hotlook-campana.mp4",
-    alt: "Clienta sentada en el sillón rojo frente al cartel luminoso de Hotlook",
+    alt: "Clienta sentada en el sillón rojo bajo el cartel luminoso de Hotlook Beauty Club",
     vertical: true,
   },
   {
@@ -119,6 +124,7 @@ export const contentItems: ContentItem[] = [
     section: "empresas",
     artist: "Maly Music & Bar",
     title: "Reservá tu mesa",
+    description: "Bar con música en vivo, cena show y tragos de autor. Las noches se viven por mesa, con reserva previa.",
     image: "/content/maly-reservas.jpg",
     video: "/content/maly-reservas.mp4",
     alt: "Chica hablando a cámara frente al cartel de neón violeta de Maly Music & Bar",
@@ -130,6 +136,7 @@ export const contentItems: ContentItem[] = [
     section: "empresas",
     artist: "Del Sol Iluminación",
     title: "Recorrido por el showroom",
+    description: "Showroom de iluminación con arañas, lámparas y apliques de diseño para la casa y el comercio.",
     image: "/content/del-sol-iluminacion.jpg",
     video: "/content/del-sol-iluminacion.mp4",
     alt: "Presentadora mostrando lámparas y arañas en el showroom de Del Sol Iluminación",
@@ -141,6 +148,7 @@ export const contentItems: ContentItem[] = [
     section: "empresas",
     artist: "Hotlook",
     title: "Una noche en el salón",
+    description: "El salón de uñas y pestañas de Monte Grande por dentro: el equipo, las clientas y el ambiente de una noche en el local.",
     image: "/content/hotlook-apertura.jpg",
     video: "/content/hotlook-apertura.mp4",
     alt: "Auto ploteado con el logo de Hotlook estacionado de noche",
@@ -152,6 +160,7 @@ export const contentItems: ContentItem[] = [
     section: "empresas",
     artist: "ALK Travel",
     title: "¿A dónde te vas este verano?",
+    description: "Agencia de viajes de Canning: vuelos, cruceros y paquetes turísticos, con cotización a medida para cada destino.",
     image: "/content/alk-travel.jpg",
     video: "/content/alk-travel.mp4",
     alt: "Asesora de ALK Travel hablando a cámara sobre paquetes de viaje",

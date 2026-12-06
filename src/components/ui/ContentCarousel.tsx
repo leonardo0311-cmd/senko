@@ -408,8 +408,12 @@ function Card({ item, isActive, dimmed, interactive, canHover, autoplay, sound, 
           {heading}
           {item.url && <ArrowUpRight size={16} aria-hidden="true" />}
         </span>
-        {(item.artist ? item.title : item.date) && (
-          <span className="mt-0.5 block text-sm text-paper/75">{item.artist ? [item.title, item.date].filter(Boolean).join(" · ") : item.date}</span>
+        {item.description ? (
+          <span className="mt-1 line-clamp-3 block text-[0.8rem] leading-snug text-paper/80">{item.description}</span>
+        ) : (
+          (item.artist ? item.title : item.date) && (
+            <span className="mt-0.5 block text-sm text-paper/75">{item.artist ? [item.title, item.date].filter(Boolean).join(" · ") : item.date}</span>
+          )
         )}
       </span>
     </span>

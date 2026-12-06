@@ -58,7 +58,7 @@ export default function Lightbox({ item, onClose }: { item: ContentItem | null; 
                 controls
                 autoPlay
                 playsInline
-                className={item.vertical ? "aspect-[9/16] h-[78vh] max-w-full rounded-xl bg-ink object-contain" : "max-h-[78vh] w-full rounded-xl bg-ink"}
+                className={item.vertical ? "aspect-[9/16] h-[72vh] max-w-full rounded-xl bg-ink object-contain" : "max-h-[78vh] w-full rounded-xl bg-ink"}
               />
             ) : (
               <img src={item.image} alt={item.alt} className="max-h-[78vh] w-auto rounded-xl object-contain" />
@@ -66,6 +66,7 @@ export default function Lightbox({ item, onClose }: { item: ContentItem | null; 
             <figcaption className="mt-4 text-center text-paper">
               <span className="font-semibold">{contentHeading(item)}</span>
               {item.artist && item.title && <span className="text-paper/70"> · {item.title}</span>}
+              {item.description && <span className="mx-auto mt-1.5 block max-w-md text-sm text-paper/75">{item.description}</span>}
             </figcaption>
           </motion.figure>
         </motion.div>
