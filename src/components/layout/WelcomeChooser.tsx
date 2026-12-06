@@ -146,16 +146,7 @@ export default function WelcomeChooser() {
                     </div>
                     <h3 className="display mt-5 text-[clamp(1.9rem,3.4vw,2.8rem)] leading-none sm:mt-8">{o.title}</h3>
                     <p className="mt-3 text-fg/80">{o.text}</p>
-                    <a
-                      ref={i === 0 ? firstRef : undefined}
-                      href={o.main.to}
-                      onClick={go(o.id, o.main.to)}
-                      className="group mt-6 inline-flex sm:mt-8 items-center justify-between gap-3 rounded-full bg-fg px-6 py-4 font-semibold text-canvas transition-transform hover:-translate-y-0.5"
-                    >
-                      {o.main.label}
-                      <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                    </a>
-                    <div className="mt-4 flex flex-wrap gap-2">
+                    <div className="mt-5 flex flex-wrap gap-2">
                       {o.more.map((m) => (
                         <a
                           key={m.to}
@@ -167,6 +158,16 @@ export default function WelcomeChooser() {
                         </a>
                       ))}
                     </div>
+                    <div className="min-h-6 flex-1" aria-hidden="true" />
+                    <a
+                      ref={i === 0 ? firstRef : undefined}
+                      href={o.main.to}
+                      onClick={go(o.id, o.main.to)}
+                      className="group mt-auto inline-flex items-center justify-between gap-3 rounded-full bg-fg px-6 py-4 font-semibold text-canvas transition-transform hover:-translate-y-0.5"
+                    >
+                      {o.main.label}
+                      <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                    </a>
                   </motion.div>
                 );
               })}
