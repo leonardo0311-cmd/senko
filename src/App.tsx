@@ -6,6 +6,7 @@ import Footer from "./components/layout/Footer";
 import ScrollManager from "./components/layout/ScrollManager";
 import WhatsAppFloat from "./components/layout/WhatsAppFloat";
 import Preloader from "./components/layout/Preloader";
+import WelcomeChooser from "./components/layout/WelcomeChooser";
 import Grain from "./components/ui/Grain";
 import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
@@ -37,6 +38,7 @@ export default function App() {
     <Router>
       <MotionConfig reducedMotion="user">
         <Preloader />
+        <WelcomeChooser />
         <ScrollManager />
         <Grain opacity={0.2} />
 
